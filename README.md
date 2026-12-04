@@ -1,6 +1,6 @@
 # Beyond Degree Days: Functional Data Analysis of Greenland Ice Sheet Melt
 
-**Caden Biela¹, Israel Martinez Hernandez², Ignacio Segovia Dominguez¹**
+**Caden Biela¹, Israel Martínez-Hernández², Ignacio Segovia-Domínguez¹**
 ¹ School of Mathematics and Data Sciences, West Virginia University
 ² School of Mathematical Sciences, Lancaster University
 
