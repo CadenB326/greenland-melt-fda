@@ -1,0 +1,6 @@
+model,LOSiteO_R2,LOSiteO_RMSE_m
+Baseline: PDD,0.5277453279089047,0.9070105571436031
+Baseline: PDD + mean albedo,0.6419782204735764,0.7897305414371086
+"Functional: temperature curve (FPCA, p = 3)",0.5831445942215254,0.8521517287391641
+Functional: temperature curve (penalized β),0.5791115476180084,0.8562640599422789
+"Functional: temperature + albedo curves (FPCA, p = 3 + 3)",0.628967593197428,0.8039520227593564

@@ -1,0 +1,48 @@
+Stage 3 machine learning (scikit-fda 0.10.1); data from data/
+   278 station-summers, 21 stations, 9 sites; every score is leave-one-SITE-out
+
+M1  Model comparison (leave-one-site-out)
+   linear              scalars            R2 = 0.703   within-station R2 = +0.275   RMSE = 0.72 m
+   linear              FPC + scalars      R2 = 0.661   within-station R2 = +0.233   RMSE = 0.77 m
+   random forest       scalars            R2 = 0.659   within-station R2 = +0.275   RMSE = 0.77 m
+   random forest       FPC                R2 = 0.626   within-station R2 = +0.246   RMSE = 0.81 m
+   random forest       FPC + scalars      R2 = 0.641   within-station R2 = +0.281   RMSE = 0.79 m
+   random forest       raw daily          R2 = 0.573   within-station R2 = +0.176   RMSE = 0.86 m
+   gradient boosting   scalars            R2 = 0.600   within-station R2 = +0.240   RMSE = 0.83 m  settings chosen: depth 2, 150 trees x6, depth 3, 150 trees x2, depth 2, 400 trees x1
+   gradient boosting   FPC + scalars      R2 = 0.634   within-station R2 = +0.240   RMSE = 0.80 m  settings chosen: depth 2, 150 trees x8, depth 2, 400 trees x1
+   gradient boosting   raw daily          R2 = 0.639   within-station R2 = +0.224   RMSE = 0.79 m  settings chosen: depth 2, 150 trees x4, depth 3, 150 trees x3, depth 3, 400 trees x1, depth 2, 400 trees x1
+   k-NN (functional)   temperature curve  R2 = 0.556   within-station R2 = +0.164   RMSE = 0.88 m  k chosen: k=5 x1, k=10 x5, k=20 x3
+   gains (95% interval from resampling whole sites; share of resamples > 0):
+   best-practice ML vs linear scalar model    -0.069 [-0.148, +0.044]  (10%)
+   random forest vs linear scalar model       -0.062 [-0.158, +0.038]  (10%)
+   do the curves help a nonlinear model?      -0.018 [-0.121, +0.036]  (28%)
+   same, gradient boosting                    +0.034 [-0.050, +0.105]  (73%)
+   FDA features vs raw daily values (RF)      +0.068 [-0.057, +0.159]  (89%)
+   FDA features vs raw daily values (GBM)     -0.005 [-0.105, +0.064]  (46%)
+   nonlinearity alone (same 4 scalars)        -0.044 [-0.114, +0.077]  (18%)
+
+   per held-out site: RMSE (m) of linear | scalars vs random forest and gradient boosting | FPC + scalars, and how far the site's PDD lies outside the other sites' range
+   SWC/JAR      n= 33 mean melt 1.56 m | linear 0.44, RF 0.53, GBM 0.47 | mean error linear -0.19, RF -0.34 | PDD outside training range in 0% of summers
+   KAN          n= 51 mean melt 1.69 m | linear 0.62, RF 0.75, GBM 0.80 | mean error linear +0.04, RF -0.01 | PDD outside training range in 18% of summers
+   KPC          n= 31 mean melt 1.26 m | linear 0.72, RF 0.33, GBM 0.34 | mean error linear -0.66, RF +0.10 | PDD outside training range in 0% of summers
+   NUK          n= 26 mean melt 3.12 m | linear 0.89, RF 0.84, GBM 0.85 | mean error linear +0.17, RF +0.13 | PDD outside training range in 4% of summers
+   QAS          n= 31 mean melt 3.92 m | linear 0.95, RF 1.19, GBM 1.26 | mean error linear -0.41, RF -0.91 | PDD outside training range in 0% of summers
+   SCO          n= 34 mean melt 2.38 m | linear 0.53, RF 0.75, GBM 0.67 | mean error linear +0.29, RF +0.58 | PDD outside training range in 0% of summers
+   TAS          n= 20 mean melt 2.77 m | linear 0.83, RF 0.88, GBM 0.92 | mean error linear +0.23, RF +0.09 | PDD outside training range in 0% of summers
+   THU          n= 20 mean melt 1.13 m | linear 0.61, RF 0.70, GBM 0.71 | mean error linear +0.30, RF +0.49 | PDD outside training range in 0% of summers
+   UPE          n= 32 mean melt 1.85 m | linear 0.83, RF 0.90, GBM 0.87 | mean error linear +0.42, RF +0.54 | PDD outside training range in 0% of summers
+   (trees predict a held-out summer by averaging similar training summers, so they pull extreme sites toward the middle: the highest-melt site, QAS, is underpredicted most. A linear model extrapolates instead, which helps at QAS but hurts where a scalar like latitude is extreme, e.g. KPC in the far north)
+
+M2  Permutation importance on the held-out site (share of total variance lost when a feature is shuffled)
+   random forest | FPC + scalars: temp FPC1 0.137, albedo_mean 0.054, pdd 0.051, albedo FPC1 0.039, albedo FPC2 0.013, albedo FPC3 0.004, temp FPC3 0.004, lat 0.000, temp FPC2 -0.000, elev_km -0.005
+   gradient boosting | FPC + scalars: temp FPC1 0.161, albedo_mean 0.085, pdd 0.063, albedo FPC2 0.026, albedo FPC1 0.023, temp FPC3 0.010, albedo FPC3 0.001, lat 0.000, temp FPC2 -0.002, elev_km -0.004
+
+M3  Partial dependence (gradient boosting and random forest on FPC + scalars, fitted on all summers)
+   gradient boosting: melt rises 0.07 m per 100 PDD below the median PDD and 0.23 m per 100 PDD above it
+   gradient boosting: going from albedo 0.23 to 0.81 changes predicted melt by -0.86 m
+   random forest: melt rises 0.06 m per 100 PDD below the median PDD and 0.13 m per 100 PDD above it
+   random forest: going from albedo 0.23 to 0.81 changes predicted melt by -0.67 m
+
+M4  Negative control: melt shuffled at random, 5 times
+   random forest | FPC + scalars                           mean R2 -0.069, max -0.031
+   gradient boosting (depth 2, 150 trees) | FPC + scalars  mean R2 -0.130, max -0.054

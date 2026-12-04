@@ -1,0 +1,16 @@
+# downloaded data (too large for GitHub; see README for how to get it)
+data/*
+!data/README.md
+data_candidates/
+
+# never commit API keys
+.cdsapirc
+
+# Python and editor clutter
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.ipynb_checkpoints/
+.DS_Store

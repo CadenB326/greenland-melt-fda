@@ -1,0 +1,59 @@
+FDA on Greenland data (scikit-fda 0.10.1); data from data/
+
+G1  Yearly air-temperature curves (Fourier + harmonic acceleration, GCV)
+   292 station-years with >= 80% of days from 21 stations
+   GCV-optimal lambda = 10
+   KAN_L: deepest (most typical) year = 2014; outlying years = none
+   coldest station on average: KPC_U (-17.0 °C); warmest: QAS_L (-1.4 °C)
+
+G2  Functional PCA of station-year temperature curves
+   variance explained: PC1 58.0%, PC2 4.8%, PC3 3.3%, PC4 3.2%
+
+G3  Scalar-on-function regression of summer melt (leave-one-site-out)
+   278 station-summers with temperature, albedo and surface height (June 1 - Aug 31)
+   smoothing: 25 cubic B-splines, 2nd-derivative penalty, GCV lambda = 0.316 (temperature), 1 (albedo)
+   evaluation: leave-one-site-out (9 sites), because stations at one site share weather
+   roughness penalty on β chosen by leave-one-site-out CV: 1e+07 (used for the β(t) plot; the R2 below chooses it inside each fold instead)
+   Baseline: PDD                                              R² = 0.528   RMSE = 0.91 m
+   Baseline: PDD + mean albedo                                R² = 0.642   RMSE = 0.79 m
+   Functional: temperature curve (FPCA, p = 3)                R² = 0.583   RMSE = 0.85 m
+   Functional: temperature curve (penalized β)                R² = 0.579   RMSE = 0.86 m
+   Functional: temperature + albedo curves (FPCA, p = 3 + 3)  R² = 0.629   RMSE = 0.80 m
+   β(t) 95% band (sites resampled) is above zero on 46 of 92 days: Jun 01-Jun 18, Jun 25-Jul 10, Aug 20-Aug 31
+
+G4  Station vs satellite (nearest satellite cell with >= 90% of months)
+   note: each monthly satellite value comes from a 3-5 year moving window, so year-to-year changes are strongly smoothed
+   KAN_L: cell 2.0 km away; 17 Sep-to-Sep changes, r = 0.30; change over overlap: station -59.2 m, satellite -7.9 m
+   KAN_M: cell 1.8 km away; 17 Sep-to-Sep changes, r = 0.59; change over overlap: station -14.0 m, satellite -4.0 m
+   KAN_U: cell 2.3 km away; 16 Sep-to-Sep changes, r = 0.58; change over overlap: station 3.0 m, satellite -1.2 m
+   QAS_L: cell 1.4 km away; 17 Sep-to-Sep changes, r = 0.02; change over overlap: station -83.5 m, satellite -18.7 m
+   NUK_L: cell 5.1 km away; 17 Sep-to-Sep changes, r = 0.09; change over overlap: station -73.4 m, satellite -1.8 m
+   KPC_L: cell 3.5 km away; 15 Sep-to-Sep changes, r = 0.35; change over overlap: station -26.2 m, satellite -1.9 m
+   KPC_U: cell 2.1 km away; 17 Sep-to-Sep changes, r = 0.52; change over overlap: station -0.3 m, satellite -3.6 m
+   SCO_L: cell 4.0 km away; 17 Sep-to-Sep changes, r = -0.01; change over overlap: station -53.6 m, satellite -0.1 m
+   SCO_U: cell 2.5 km away; 17 Sep-to-Sep changes, r = 0.14; change over overlap: station -29.8 m, satellite 1.1 m
+   TAS_L: cell 1.7 km away; 16 Sep-to-Sep changes, r = 0.49; change over overlap: station -42.5 m, satellite 7.4 m
+   QAS_M: cell 2.4 km away; 9 Sep-to-Sep changes, r = 0.04; change over overlap: station -18.7 m, satellite -5.9 m
+   QAS_U: cell 1.4 km away; 16 Sep-to-Sep changes, r = 0.24; change over overlap: station -15.7 m, satellite -13.7 m
+   NUK_U: cell 2.4 km away; 17 Sep-to-Sep changes, r = 0.43; change over overlap: station -26.7 m, satellite -3.5 m
+   UPE_L: cell 0.6 km away; 16 Sep-to-Sep changes, r = -0.29; change over overlap: station -30.7 m, satellite -20.0 m
+   UPE_U: cell 1.9 km away; 16 Sep-to-Sep changes, r = 0.15; change over overlap: station -21.8 m, satellite -12.6 m
+   THU_L: cell 3.5 km away; 13 Sep-to-Sep changes, r = -0.08; change over overlap: station -15.0 m, satellite -3.5 m
+   THU_U: cell 0.7 km away; 14 Sep-to-Sep changes, r = 0.59; change over overlap: station -1.7 m, satellite 2.9 m
+   SWC: cell 2.7 km away; 25 Sep-to-Sep changes, r = 0.02; change over overlap: station -9.2 m, satellite -19.0 m
+   JAR: cell 1.7 km away; 26 Sep-to-Sep changes, r = 0.25; change over overlap: station -39.3 m, satellite -9.6 m
+   TAS_A: cell 0.2 km away; 11 Sep-to-Sep changes, r = 0.28; change over overlap: station -4.6 m, satellite -2.6 m
+   TAS_U: cell 2.8 km away; 6 Sep-to-Sep changes, r = 0.03; change over overlap: station -13.6 m, satellite 2.6 m
+   station lowered more than its satellite cell at 18 of 21 stations
+   median year-to-year correlation across 21 stations: r = 0.24
+
+G5  FPCA + k-means of satellite elevation-change curves
+   67,920 complete curves x 409 months; variance explained: PC1 83.9%, PC2 8.9%, PC3 3.1%
+   cluster 1: mean uncertainty (dh_err) at the last month = 0.89 m
+   Cluster 1: 5% of cells, -19.2 m by 2026
+   cluster 2: mean uncertainty (dh_err) at the last month = 0.65 m
+   Cluster 2: 16% of cells, -7.1 m by 2026
+   cluster 3: mean uncertainty (dh_err) at the last month = 0.22 m
+   Cluster 3: 77% of cells, +0.6 m by 2026
+   cluster 4: mean uncertainty (dh_err) at the last month = 1.06 m
+   Cluster 4: 3% of cells, +8.6 m by 2026

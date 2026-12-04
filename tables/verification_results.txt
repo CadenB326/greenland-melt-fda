@@ -1,0 +1,45 @@
+Verification tests (scikit-fda 0.10.1); data from data/
+
+V1  Data sanity
+   278 station-summers from 21 stations; summers per station 4-21
+   summer melt: min -0.38 m, median 2.02 m, max 6.88 m; negative (net surface rise) in 5 summers
+   surface-height gaps in the station records: 1708 bridged (<= 20 days), 2 left open because the bridge would imply > 0.15 m/day (likely reset), 104 left open as too long
+   summer jumps > 0.5 m/day removed as sensor resets (on the bridged series the pipeline uses): 113 of 30969 daily changes (0.36%)
+   effect of bridging on summer melt: changed in 24 of 278 summers; > 0.1 m in 10; largest change 0.93 m (melt without bridging would miss the lowering inside the gaps)
+   pdd          missing: 0  range 1.15 to 518.60
+   albedo_mean  missing: 0  range 0.13 to 0.85
+   elev_km      missing: 0  range 0.21 to 1.84
+   lat          missing: 0  range 61.03 to 79.91
+   correlation of melt with PDD r = +0.78 (expected positive), with mean albedo r = -0.80 (expected negative)
+
+V2  Negative control: melt values shuffled at random (no real relationship left)
+   PDD                                  LOSO R2 over 20 shuffles: mean -0.011, max +0.007  (real data: see final_results.txt)
+   temp + albedo curves (p = 3)         LOSO R2 over 20 shuffles: mean -0.033, max +0.022  (real data: see final_results.txt)
+   temp + albedo curves + elev + lat    LOSO R2 over 20 shuffles: mean -0.051, max -0.012  (real data: see final_results.txt)
+   penalized β, penalty picked on the SAME folds that are reported: mean R2 -0.012 on shuffled data (bias of picking the best of 6 values)
+   -> the main pipeline now picks the penalty inside each training fold (nested), which removes this bias
+
+V3  Known-answer test: synthetic melt from the real temperature curves (20 simulated datasets per case, sites resampled 50 times each)
+   A: β constant over the summer | FPCA (3 comps):
+      true effects Jun/Jul/Aug 0.30 / 0.31 / 0.31; mean estimates 0.31 / 0.30 / 0.33
+      95% intervals contain the truth in 75% / 95% / 85% of datasets (should be about 95%)
+      July interval excludes zero in 100%; June-minus-July interval excludes zero in 15% of datasets
+   A: β constant over the summer | penalized, 12 B-splines:
+      true effects Jun/Jul/Aug 0.30 / 0.31 / 0.31; mean estimates 0.31 / 0.32 / 0.33
+      95% intervals contain the truth in 90% / 70% / 90% of datasets (should be about 95%)
+      July interval excludes zero in 100%; June-minus-July interval excludes zero in 5% of datasets
+   B: β only in June | FPCA (3 comps):
+      true effects Jun/Jul/Aug 0.60 / 0.00 / 0.00; mean estimates 0.45 / 0.12 / 0.06
+      95% intervals contain the truth in 0% / 5% / 55% of datasets (should be about 95%)
+      July interval excludes zero in 95%; June-minus-July interval excludes zero in 100% of datasets
+   B: β only in June | penalized, 12 B-splines:
+      true effects Jun/Jul/Aug 0.60 / 0.00 / 0.00; mean estimates 0.53 / 0.10 / -0.01
+      95% intervals contain the truth in 45% / 30% / 90% of datasets (should be about 95%)
+      July interval excludes zero in 70%; June-minus-July interval excludes zero in 100% of datasets
+   C: melt from PDD (threshold, nonlinear) | FPCA (3 comps):
+      (no true β: melt is a threshold function of temperature) mean estimates Jun/Jul/Aug 0.18 / 0.21 / 0.18
+      July interval excludes zero in 100%; June-minus-July interval excludes zero in 20% of datasets
+   C: melt from PDD (threshold, nonlinear) | penalized, 12 B-splines:
+      (no true β: melt is a threshold function of temperature) mean estimates Jun/Jul/Aug 0.12 / 0.32 / 0.17
+      July interval excludes zero in 100%; June-minus-July interval excludes zero in 40% of datasets
+   limits of this check: each interval here uses 50 site resamples (F3 uses 300), and with 20 datasets a coverage estimate has a standard error of about 5 points, so 90% cannot be told apart from 95%; only large shortfalls (e.g. below 75%) are clear evidence of undercoverage

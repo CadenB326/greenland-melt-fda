@@ -1,0 +1,8 @@
+model,baseline,question,gain,lo,hi,frac_pos
+gradient boosting | FPC + scalars,linear | scalars,best-practice ML vs linear scalar model,-0.06900855401141348,-0.1475139977093601,0.04387728125919304,0.099
+random forest | FPC + scalars,linear | scalars,random forest vs linear scalar model,-0.06185626371321484,-0.15766349795774603,0.037797329402857044,0.095
+random forest | FPC + scalars,random forest | scalars,do the curves help a nonlinear model?,-0.017522399364538366,-0.12095398403655862,0.03597446616651766,0.2845
+gradient boosting | FPC + scalars,gradient boosting | scalars,"same, gradient boosting",0.03376561741413331,-0.050232534400662214,0.10473862419458825,0.729
+random forest | FPC + scalars,random forest | raw daily,FDA features vs raw daily values (RF),0.06777788144707997,-0.05703031786095233,0.15886384013942337,0.891
+gradient boosting | FPC + scalars,gradient boosting | raw daily,FDA features vs raw daily values (GBM),-0.00472879072011767,-0.10502273442845922,0.06350802794460897,0.4565
+random forest | scalars,linear | scalars,nonlinearity alone (same 4 scalars),-0.04433386434867648,-0.11439259840879074,0.07743701989950463,0.1755

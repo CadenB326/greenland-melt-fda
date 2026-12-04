@@ -1,0 +1,141 @@
+Final FDA analysis (scikit-fda 0.10.1); data from data/
+
+F1  Basis-size check: do the results depend on the number of basis functions K?
+   (a) yearly temperature curves (Fourier + harmonic acceleration, lambda by GCV):
+       K =  25: lambda = 3.16e+03, effective df =  24.1, fit RMSE = 3.85 C, PC1 = 70.7%, mean |difference| from K = 65 = 1.85 C, PC1 scores vs K = 65: r = 1.000
+       K =  45: lambda =      100, effective df =  43.2, fit RMSE = 3.23 C, PC1 = 62.5%, mean |difference| from K = 65 = 1.09 C, PC1 scores vs K = 65: r = 1.000
+       K =  65: lambda =       10, effective df =  62.6, fit RMSE = 2.77 C, PC1 = 58.0%, mean |difference| from K = 65 = 0.00 C, PC1 scores vs K = 65: r = 1.000
+       K = 101: lambda =        1, effective df =  95.9, fit RMSE = 2.18 C, PC1 = 54.0%, mean |difference| from K = 65 = 1.11 C, PC1 scores vs K = 65: r = 1.000
+       K = 151: lambda =    0.316, effective df = 131.8, fit RMSE = 1.68 C, PC1 = 52.1%, mean |difference| from K = 65 = 1.40 C, PC1 scores vs K = 65: r = 1.000
+   (b) summer curves for the melt model (B-splines + 2nd-derivative penalty):
+       K =  12: lambda (temp) =    3.16, site-out R2 temperature curve = 0.583, temperature + albedo = 0.628
+       K =  25: lambda (temp) =   0.316, site-out R2 temperature curve = 0.583, temperature + albedo = 0.629
+       K =  50: lambda (temp) =   0.316, site-out R2 temperature curve = 0.583, temperature + albedo = 0.629
+       K =  80: lambda (temp) =     0.1, site-out R2 temperature curve = 0.584, temperature + albedo = 0.629
+
+F2  Melt models with station elevation and latitude (leave-one-SITE-out)
+   278 station-summers from 21 stations at 9 sites; FPCA models use p = 3 components per curve (fixed in advance; F9 chooses p by nested cross-validation)
+   model                                site-out R2  RMSE   (station-out R2)  within-station R2
+   PDD                                  0.528      0.91 m  (0.545)           +0.278
+   PDD + albedo                         0.642      0.79 m  (0.659)           +0.297
+   PDD + albedo + elev + lat            0.703      0.72 m  (0.727)           +0.275
+   Temp curve                           0.583      0.85 m  (0.608)           +0.161
+   Temp + albedo curves                 0.629      0.80 m  (0.677)           +0.162
+   Temp + albedo curves + elev + lat    0.686      0.74 m  (0.736)           +0.232
+   (station-out R2 is shown only to compare: it is higher because neighbouring stations at the held-out site stay in training)
+   R2 gain of 'Temp curve' over 'PDD': +0.055 (95% interval over resampled sites -0.021 to +0.237; gain > 0 in 88% of resamples)
+   R2 gain of 'Temp + albedo curves' over 'PDD + albedo': -0.013 (95% interval over resampled sites -0.053 to +0.073; gain > 0 in 31% of resamples)
+   R2 gain of 'Temp + albedo curves + elev + lat' over 'PDD + albedo + elev + lat': -0.017 (95% interval over resampled sites -0.057 to +0.026; gain > 0 in 17% of resamples)
+   largest errors for 'Temp + albedo curves + elev + lat' (RMSE): QAS_M 1.26 m, QAS_L 1.13 m, NUK_L 1.08 m
+   sensitivity, >= 95% of summer days observed (203 summers, 19 stations, 8 sites): PDD 0.458; PDD + albedo + elev + lat 0.678; Temp curve 0.509; Temp + albedo curves 0.595; Temp + albedo curves + elev + lat 0.689
+      (>= 95%) gain of 'Temp curve' over 'PDD': +0.051 [-0.038, +0.256], positive in 81% of site resamples
+      (>= 95%) gain of 'Temp + albedo curves + elev + lat' over 'PDD + albedo + elev + lat': +0.010 [-0.058, +0.101], positive in 61% of site resamples
+
+F3  A more stable β(t): fewer basis functions and an FPCA-based β
+   penalized, 6 B-splines     leave-one-site-out R2 = 0.589; band above zero on 44 of 92 days
+      extra melt for +1 °C on every day of the month: Jun 0.23 m [0.14, 0.33]; Jul 0.10 m [-0.00, 0.23]; Aug 0.12 m [0.04, 0.19]
+      difference from July: Jun-Jul +0.12 m [-0.05, +0.30]; Aug-Jul +0.01 m [-0.16, +0.15]
+   penalized, 12 B-splines    leave-one-site-out R2 = 0.579; band above zero on 47 of 92 days
+      extra melt for +1 °C on every day of the month: Jun 0.23 m [0.15, 0.34]; Jul 0.08 m [-0.03, 0.21]; Aug 0.13 m [0.04, 0.20]
+      difference from July: Jun-Jul +0.15 m [-0.04, +0.34]; Aug-Jul +0.05 m [-0.15, +0.20]
+   FPCA (3 components)        leave-one-site-out R2 = 0.583; band above zero on 78 of 92 days
+      extra melt for +1 °C on every day of the month: Jun 0.21 m [0.16, 0.28]; Jul 0.06 m [0.03, 0.16]; Aug 0.17 m [0.08, 0.21]
+      difference from July: Jun-Jul +0.15 m [+0.05, +0.20]; Aug-Jul +0.11 m [-0.03, +0.16]
+   penalized, 12 B-splines, PDD in model leave-one-site-out R2 = 0.589; band above zero on 37 of 92 days
+      extra melt for +1 °C on every day of the month: Jun 0.19 m [0.10, 0.31]; Jul -0.05 m [-0.16, 0.14]; Aug 0.07 m [-0.00, 0.14]
+      difference from July: Jun-Jul +0.24 m [+0.05, +0.39]; Aug-Jul +0.12 m [-0.05, +0.24]
+   with PDD in the model, β(t) is the extra melt from warmth on a given day BEYOND what the PDD total predicts; the 'R2' shown for it is for PDD + curve together
+   caution on timing: melt is measured as surface lowering in metres, not water equivalent. Early summer melts low-density snow, which lowers the surface more per unit of water than ice does later, so June effects in metres are inflated relative to July and August. The intervals also undercover in simulation (V3), so the month-by-month pattern is suggestive only
+
+F7  Melt onset: does an earlier start of melt add information?
+   melt onset = first day of the first 10-day spell averaging above 0 °C (spells ending from May 11 on, so the earliest possible onset is May 2 and brief April warm spells are ignored; days missing at the start of spring are filled from the nearest observation); found for 270 of 278 station-summers
+   correlation of onset date with melt: all summers r = -0.73; within stations (year-to-year) r = -0.29
+   leave-one-site-out R2, temperature + albedo curves: 0.605; + onset date: 0.611
+
+F8  Functional ANOVA: do summer temperature curves differ between regions?
+   9 sites in 4 regions (North 2, West 4, South 1, East 2; South is a single site); F(t) at every day, threshold from the maximum F over all 3780 distinct assignments of the region labels to sites (exact test)
+   as measured               max F = 4.9, 95% threshold = 16.5, p = 0.190; significant on 0 of 92 days
+   after removing elevation  max F = 8.5, 95% threshold = 12.9, p = 0.108; significant on 0 of 92 days
+   North: mean summer temperature +0.45 °C, mean station elevation 640 m
+   West: mean summer temperature +1.22 °C, mean station elevation 919 m
+   South: mean summer temperature +3.03 °C, mean station elevation 577 m
+   East: mean summer temperature +2.63 °C, mean station elevation 633 m
+
+F9  Final melt models: curves on top of PDD, components chosen by nested CV, and an absorbed-sunlight curve
+   (a)+(b) 278 station-summers, 21 stations; p (components per curve) chosen from 1-6 by an inner leave-one-site-out loop inside each training fold
+   PDD                                        R2 = 0.528   within-station R2 = +0.278   RMSE = 0.91 m
+   Albedo only                                R2 = 0.610   within-station R2 = +0.129   RMSE = 0.82 m
+   PDD + Jun/Jul/Aug mean temps               R2 = 0.566   within-station R2 = +0.197   RMSE = 0.87 m
+   PDD + albedo                               R2 = 0.642   within-station R2 = +0.297   RMSE = 0.79 m
+   PDD + albedo + elev + lat                  R2 = 0.703   within-station R2 = +0.275   RMSE = 0.72 m
+   PDD + temp curve                           R2 = 0.602   within-station R2 = +0.167   RMSE = 0.83 m  p chosen: p=4 in 1 folds, p=5 in 7 folds, p=6 in 1 folds
+   PDD + temp + albedo curves                 R2 = 0.600   within-station R2 = +0.211   RMSE = 0.83 m  p chosen: p=1 in 6 folds, p=3 in 1 folds, p=5 in 2 folds
+   PDD + temp + albedo curves + elev + lat    R2 = 0.652   within-station R2 = +0.261   RMSE = 0.78 m  p chosen: p=1 in 8 folds, p=2 in 1 folds
+   Temp + albedo curves + elev + lat          R2 = 0.693   within-station R2 = +0.231   RMSE = 0.73 m  p chosen: p=1 in 8 folds, p=5 in 1 folds
+   (within-station R2 scores only the year-to-year variation at each station)
+   gain of 'PDD + temp curve' over 'PDD': +0.074 [+0.011, +0.198], positive in 99% of site resamples
+   gain of 'PDD + temp curve' over 'PDD + Jun/Jul/Aug mean temps': +0.036 [+0.008, +0.085], positive in 99% of site resamples
+   gain of 'PDD + Jun/Jul/Aug mean temps' over 'PDD': +0.038 [-0.012, +0.123], positive in 93% of site resamples
+   gain of 'PDD + albedo' over 'PDD': +0.114 [-0.020, +0.383], positive in 95% of site resamples
+   gain of 'PDD + temp + albedo curves' over 'PDD + albedo': -0.042 [-0.125, +0.005], positive in 11% of site resamples
+   gain of 'PDD + temp + albedo curves + elev + lat' over 'PDD + albedo + elev + lat': -0.051 [-0.129, +0.000], positive in 3% of site resamples
+   reading: with only 9 sites and about a dozen models compared, a gain whose interval barely clears zero is suggestive, not established; compare against the monthly-means baseline to see whether the full curve adds more than three numbers do
+   (c) net shortwave (incoming - reflected) curves: 174 of 278 station-summers and 20 of 21 stations have >= 80% of summer days (lost: TAS_A); smoothing lambda (GCV) = 10
+   [same 174 summers] PDD + albedo + elev + lat                            R2 = 0.702   RMSE = 0.77 m
+   [same 174 summers] PDD + albedo + elev + lat + mean sunlight            R2 = 0.718   RMSE = 0.75 m
+   [same 174 summers] PDD + temp + albedo curves + elev + lat              R2 = 0.639   RMSE = 0.85 m
+   [same 174 summers] PDD + temp + albedo + sunlight curves + elev + lat   R2 = 0.673   RMSE = 0.81 m
+   gain of 'PDD + temp + albedo + sunlight curves + elev + lat' over 'PDD + temp + albedo curves + elev + lat': +0.034 [-0.059, +0.155], positive in 76% of site resamples
+   gain of 'PDD + temp + albedo + sunlight curves + elev + lat' over 'PDD + albedo + elev + lat + mean sunlight': -0.045 [-0.128, -0.023], positive in 0% of site resamples
+
+F4  Station vs satellite on yearly anomalies
+   caution: each monthly satellite value comes from a 3-5 year moving window, so a yearly satellite change also reflects neighbouring years; this test was added after the nearest-cell comparison (G4) gave a weak result
+   satellite = mean of all cells within 10 km with >= 90% of months; station = June-August melt
+   KAN_L: 17 years, 10 cells, r = -0.28
+   KAN_M: 15 years, 13 cells, r = -0.47
+   KAN_U: 16 years, 14 cells, r = -0.60
+   QAS_L: 14 years, 7 cells, r = -0.19
+   NUK_L: 15 years, 4 cells, r = -0.31
+   KPC_L: 13 years, 5 cells, r = -0.63
+   KPC_U: 16 years, 13 cells, r = -0.56
+   SCO_L: 17 years, 4 cells, r = -0.08
+   SCO_U: 16 years, 6 cells, r = -0.19
+   TAS_L: 7 years, 6 cells, r = -0.62
+   QAS_U: 12 years, 13 cells, r = +0.07
+   NUK_U: 11 years, 13 cells, r = -0.47
+   UPE_L: 14 years, 8 cells, r = +0.46
+   UPE_U: 16 years, 13 cells, r = -0.21
+   THU_L: 11 years, 7 cells, r = -0.67
+   THU_U: 8 years, 10 cells, r = -0.77
+   SWC: 20 years, 13 cells, r = -0.24
+   JAR: 12 years, 13 cells, r = +0.07
+   TAS_A: 7 years, 11 cells, r = +0.11
+   median r = -0.28; negative at 15 of 19 stations; pooled r = -0.19
+   negative r is the expected sign (more summer melt -> larger yearly drop): 15 of 19 stations; averaged by site, 8 of 9 sites (sign test p = 0.039)
+   circular-shift permutation test (same shift of the melt years for all stations, all 27 shifts, both series detrended): median r = -0.28, p = 0.036 (smallest possible p = 0.036)
+   (pooled r mixes stations; the per-station and permutation results are the ones to use)
+
+F5  Checking the satellite clusters
+   FPCA on the curves (mean removed first, scikit-fda default): PC1 83.9%, PC2 8.9%, PC3 3.1%
+   silhouette by k: k=2 0.71, k=3 0.60, k=4 0.63, k=5 0.58, k=6 0.54, k=7 0.52, k=8 0.46  -> highest at k = 2
+   k=4 cluster 1: 5% of cells, -19.2 m, median uncertainty 0.57 m, median 25 km from the edge, median slope 0.91
+   k=4 cluster 2: 16% of cells, -7.1 m, median uncertainty 0.42 m, median 32 km from the edge, median slope 0.70
+   k=4 cluster 3: 77% of cells, +0.6 m, median uncertainty 0.11 m, median 166 km from the edge, median slope 0.20
+   k=4 cluster 4: 3% of cells, +8.6 m, median uncertainty 0.73 m, median 11 km from the edge, median slope 1.14
+   share of each cluster's cells removed by the uncertainty filter: cluster 1 34%, cluster 2 23%, cluster 3 4%, cluster 4 55%
+   clusters after removing the uncertain cells and re-clustering: 2% at -24.5 m, 6% at -11.0 m, 16% at -4.3 m, 76% at +1.1 m
+   note: k-means runs on unscaled FPC scores and PC1 dominates, so the clusters mainly group cells by their total change; silhouette scores favour k = 2, and k = 4 is kept for a finer description
+   dropping the 10% most uncertain cells (mean dh_err > 0.67 m) removes 55% of the apparent thickening cluster's cells; after re-clustering the top cluster is 76% of cells at +1.1 m (before: 3%)
+   reading: the apparent thickening is LOW CONFIDENCE (it sits in the most uncertain cells and does not survive the filter); this does not prove it is an artifact, and real local thickening cannot be ruled out
+
+F6  Regional elevation change: satellite cells within 50 km of each station site
+   regional curves smoothed with 10 cubic B-splines (knot spans of about 4.9 years, so timing is only resolved to roughly +/- 2.5 years) + 2nd-derivative penalty, GCV lambda = 0.1; regional curve = median over cells
+   KPC (NE)    185 cells:   -4.2 m since 1992; mean rate -0.01 / -0.21 / -0.13 m/yr (1993-2003 / 2003-13 / 2013-26); fastest within 1996-2022 -0.28 m/yr in 2009
+   THU (NW)    106 cells:   -4.9 m since 1992; mean rate +0.10 / -0.13 / -0.22 m/yr (1993-2003 / 2003-13 / 2013-26); fastest within 1996-2022 -0.76 m/yr in 2018  ** low confidence (median uncertainty 1.3 m)
+   UPE (W)     212 cells:  -16.2 m since 1992; mean rate +0.16 / -0.72 / -0.81 m/yr (1993-2003 / 2003-13 / 2013-26); fastest within 1996-2022 -1.48 m/yr in 2014
+   SWC/JAR (W)   242 cells:  -16.2 m since 1992; mean rate -0.00 / -0.62 / -0.62 m/yr (1993-2003 / 2003-13 / 2013-26); fastest within 1996-2022 -1.37 m/yr in 2014
+   KAN (W)     312 cells:   -3.3 m since 1992; mean rate +0.04 / -0.28 / -0.02 m/yr (1993-2003 / 2003-13 / 2013-26); fastest within 1996-2022 -0.65 m/yr in 2010
+   NUK (SW)    193 cells:   -2.3 m since 1992; mean rate -0.10 / -0.03 / -0.10 m/yr (1993-2003 / 2003-13 / 2013-26); fastest within 1996-2022 -0.79 m/yr in 1996 (= start of that window: the fastest period may be earlier)
+   QAS (S)     166 cells:  -11.1 m since 1992; mean rate -0.02 / -0.29 / -0.66 m/yr (1993-2003 / 2003-13 / 2013-26); fastest within 1996-2022 -0.92 m/yr in 2014
+   TAS (SE)    136 cells:   -4.2 m since 1992; mean rate -0.08 / -0.06 / -0.15 m/yr (1993-2003 / 2003-13 / 2013-26); fastest within 1996-2022 -1.23 m/yr in 2002
+   SCO (E)     100 cells:   +8.4 m since 1992; mean rate +0.20 / +0.61 / -0.02 m/yr (1993-2003 / 2003-13 / 2013-26); fastest within 1996-2022 -0.61 m/yr in 1996 (= start of that window: the fastest period may be earlier)  ** low confidence (median uncertainty 1.1 m)

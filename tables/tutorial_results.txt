@@ -1,0 +1,79 @@
+FDA tutorial replication in Python (scikit-fda 0.10.1)
+
+E1  Montreal daily temperature - Fourier basis, K = 65
+   34 curves; RMSE per curve: mean 3.10 C, range 2.71-3.53 C
+
+E2  Exercise 11 - choose K by leave-one-out CV (Canadian precipitation)
+   selected K over 35 stations: mean 12.6, median 9, mode 5
+
+E3  Exercises 12-13 - tecator, 15 B-splines, derivatives by fat group
+   215 samples; high fat (>= 20%): 77, low: 138
+
+E4  Exercise 14 - functional boxplots and outliers
+   Canadian temperature (35 stations): deepest (median) curve = Thunder Bay; outliers = ['Scheffervll', 'Churchill', 'Yellowknife', 'Iqaluit', 'Inuvik', 'Resolute']
+   El Niño region 1+2 SST (1982-2018): deepest (median) curve = 1990; outliers = ['1983', '1997']
+
+E5  Exercise 17 - 1982 Fed yield curves, B-splines and 2nd-derivative penalty
+   12 monthly curves, 6 maturities; 4 cubic B-splines: RMSE 0.218 pts
+   2nd-derivative penalty, GCV lambda = 1e+03 (effective parameters tr H = 3.43 of 4): RMSE 0.248 pts
+
+E6  Exercise 18 - pinch force: covariance surface and FPCA
+   variance explained by PC1-4: 67.2%, 24.8%, 4.6%, 1.9%
+   components needed for 90%: 2
+
+E7  Exercise 19 - Matern simulations
+   nu = 0.5: PC1 explains 77% (smoother processes concentrate variance in fewer PCs)
+   nu = 2: PC1 explains 87% (smoother processes concentrate variance in fewer PCs)
+   nu = 4: PC1 explains 91% (smoother processes concentrate variance in fewer PCs)
+
+E8  Exercise 25 - scalar-on-function regression (tecator fat)
+   smoothing lambda (GCV) = 0.1; predictor = 2nd derivative of absorbance
+   FPCA method uses p = 3 components (95% of variance)
+   1. Basis expansion (11 B-splines)    train R² = 0.960   test R² = 0.945
+   2. Roughness penalty (D² on β)       train R² = 0.947   test R² = 0.938
+   3. FPCA (95% of variance)            train R² = 0.945   test R² = 0.929
+
+E9  Exercise 27 - permutation test, Berkeley growth (boys vs girls)
+   T_sup = 10.30, 95% permutation threshold = 2.58, p < 0.0005
+   means differ significantly at ages: 1.0-1.8, 13.9-18.0
+
+Ex. 8  Weighted vs unweighted least squares (Montreal temperature, K = 65)
+   RMSE(y, y_UW): mean 3.099, SD 0.210 C
+   RMSE(y, y_W):  mean 3.105, SD 0.211 C
+   weighted fit has higher plain RMSE for 34 of 34 curves (expected: OLS minimizes plain RMSE); largest gap between the two smooths 0.74 C
+
+Ex. 23  Gram-Schmidt on the monomials 1, x, ..., x^5 in [0, 1]
+   max |<e_i, e_j> - delta_ij| = 1.4e-10 (orthonormal up to rounding)
+   e_k equal the shifted Legendre polynomials sqrt(2k+1) P_k(2x-1): max difference 2.5e-10
+
+Ex. 25  Tecator, all seven steps (fat, water, protein)
+   i)   correlations: fat-water -0.99, fat-protein -0.86, water-protein +0.81
+   iii) penalized B-splines (40 functions, D² penalty), GCV lambda = 0.1
+   ii/iv) fat     high vs low, max |t| over wavelength: curves 7.4, 1st deriv 16.2, 2nd deriv 16.1
+   ii/iv) water   high vs low, max |t| over wavelength: curves 8.1, 1st deriv 16.0, 2nd deriv 15.5
+   ii/iv) protein high vs low, max |t| over wavelength: curves 3.4, 1st deriv 13.0, 2nd deriv 15.0
+   vi)  FPCA of smoothed curves: PC1-4 explain 98.7%, 0.9%, 0.3%, 0.1%; 2 PCs for 99%
+   vii) fat     basis (11 B-splines)   train R² = 0.960   test R² = 0.945
+   vii) fat     roughness penalty      train R² = 0.947   test R² = 0.938
+   vii) fat     FPCA (p = 3)           train R² = 0.945   test R² = 0.929
+   vii) water   basis (11 B-splines)   train R² = 0.945   test R² = 0.928
+   vii) water   roughness penalty      train R² = 0.931   test R² = 0.916
+   vii) water   FPCA (p = 3)           train R² = 0.927   test R² = 0.908
+   vii) protein basis (11 B-splines)   train R² = 0.941   test R² = 0.888
+   vii) protein roughness penalty      train R² = 0.855   test R² = 0.818
+   vii) protein FPCA (p = 3)           train R² = 0.765   test R² = 0.718
+
+Data sources:
+   canweather_meta.csv      CRAN package 'fda' via scikit-fda
+   canweather_precip.csv    CRAN package 'fda' via scikit-fda
+   canweather_temp.csv      CRAN package 'fda' via scikit-fda
+   elnino_oisst_1and2.csv   CRAN package 'rainbow' via scikit-fda
+   fed_yield_1982.csv       CRAN package 'fds' via scikit-fda
+   growth_age.csv           CRAN package 'fda' via scikit-fda
+   growth_female.csv        CRAN package 'fda' via scikit-fda
+   growth_male.csv          CRAN package 'fda' via scikit-fda
+   montreal_temp.csv        CSV copy in data_tutorial/
+   pinch.csv                CRAN package 'fda' via scikit-fda
+   pinch_time.csv           CRAN package 'fda' via scikit-fda
+   tecator_absorp.csv       CRAN package 'fda.usc' via scikit-fda
+   tecator_endpoints.csv    CRAN package 'fda.usc' via scikit-fda

@@ -1,0 +1,14 @@
+# Python 3.11 or newer (developed with 3.13)
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.8
+scipy>=1.13
+scikit-learn>=1.5
+scikit-fda==0.10.1
+multimethod<2          # scikit-fda 0.10.1 does not work with multimethod 2.x
+xarray>=2024.1
+netCDF4>=1.6
+pyproj>=3.6
+requests>=2.31
+Pillow>=10.0
+cdsapi>=0.7            # only for download_satellite.py

@@ -1,0 +1,15 @@
+Cross-check of the Python (scikit-fda 0.10.1) replication against the original R code (fda 6.3.0)
+
+E1 Montreal temperature, Fourier K = 65, least squares:
+   max |mean curve (R) - mean curve (Python)| = 5.7e-14 C   (identical to machine precision)
+   mean RMSE per curve: R 3.099 C, Python 3.10 C
+
+E6 Pinch force, 15 cubic B-splines, FPCA (R: pca.fd):
+   variance explained PC1-4, R:      67.2%, 24.8%, 4.6%, 1.9%
+   variance explained PC1-4, Python: 67.2%, 24.8%, 4.6%, 1.9%
+
+R code used:
+  basis <- create.fourier.basis(c(1,365), 65); basismat <- eval.basis(1:365, basis)
+  coefs <- lsfit(basismat, t(MontrealTemp), intercept=FALSE)$coef; tempfd <- fd(coefs, basis)
+  b <- create.bspline.basis(range(pinchtime), 15, 4); pf <- smooth.basis(pinchtime, pinch, b)$fd
+  pca.fd(pf, 4)$varprop
