@@ -1,8 +1,6 @@
 """
-DSCI 450 - Final stage: finishing the Greenland FDA analysis for the symposium.
-
-Builds on fda_greenland.py (G1-G5) and adds the steps from the Next Steps slide and the
-professor's feedback:
+Main analysis of Greenland summer melt and satellite elevation change. Builds on the helpers
+in fda_greenland.py:
 
   F1  Basis-size check: refit the yearly and summer curves with fewer / more basis
       functions and show the smoothing, FPCA and melt results do not depend on K
@@ -53,7 +51,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
-import fda_greenland as G          # reuse the data loading and helpers from Part 2b
+import fda_greenland as G          # data loading and shared helpers
 from fda_greenland import gcv_search, grid_eval, r2, build_curves, summer_melt_table, JJA
 
 warnings.filterwarnings("ignore", category=UserWarning)
@@ -171,7 +169,7 @@ def rmse(y, yhat):
 
 
 # ---------------------------------------------------------------------------
-# F1  Basis-size check (professor's feedback: K must be large enough before penalizing)
+# F1  Basis-size check (K must be large enough before the roughness penalty takes over)
 # ---------------------------------------------------------------------------
 def f1_basis_check(days):
     note("\nF1  Basis-size check: do the results depend on the number of basis functions K?")
@@ -744,7 +742,7 @@ def f5_cluster_check(ds, SC):
 
 
 # ---------------------------------------------------------------------------
-# F6  Regional elevation change (professor's suggestion), several regions
+# F6  Regional elevation change around each station site
 # ---------------------------------------------------------------------------
 def f6_regional(days, ds, SC):
     note(f"\nF6  Regional elevation change: satellite cells within {SITE_RADIUS_KM} km of each "

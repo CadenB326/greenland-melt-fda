@@ -2,7 +2,7 @@
 Run the whole analysis in order (after downloading the data, see README.md).
 
     python run_all.py                  # everything (several hours: F and V steps are slow)
-    python run_all.py --skip tutorial  # leave out a step
+    python run_all.py --skip verify    # leave out a step
     python run_all.py --only ml        # run a single step
 
 Each step is a separate script; results go to tables/ and figures to figs_*/.
@@ -15,13 +15,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STEPS = [  # (name, script, extra arguments, rough run time)
-    ("tutorial", "fda_tutorial_replication.py", [], "a few minutes"),
     ("greenland", "fda_greenland.py", ["--data", "data"], "about 15 minutes"),
     ("final", "fda_final.py", ["--data", "data"], "about 1.5 hours"),
     ("ml", "ml_models.py", ["--data", "data"], "about 15 minutes"),
     ("verify", "verify_analysis.py", ["--data", "data"], "about 1 hour"),
     ("poster", "poster_figures.py", ["--data", "data"], "about 10 minutes"),
-    ("presentation", "presentation_figures.py", [], "under a minute"),
 ]
 
 

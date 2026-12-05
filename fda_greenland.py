@@ -1,7 +1,6 @@
 """
-DSCI 450 - Part 2b: Functional data analysis of Greenland ice-sheet data.
-
-Applies the tutorial's methods (fda_tutorial_replication.py) to my datasets:
+Functional data analysis of Greenland ice-sheet data: data loading, shared helpers, and the
+first look at the curves. The other scripts import this one.
 
   G1  Yearly air-temperature curves at 21 PROMICE/GC-NET stations: Fourier smoothing with a
       harmonic-acceleration penalty (lambda by GCV), functional mean/SD, functional boxplot
@@ -12,8 +11,8 @@ Applies the tutorial's methods (fda_tutorial_replication.py) to my datasets:
       change in the station's 5 km grid cell
   G5  FPCA + k-means clustering of 67,920 satellite elevation-change curves (1992-2026)
 
-Data (in Capstone/data/): the 5 station CSVs from Part 1.py, the 16 added by
-download_stations.py, and c3s_greenland_sec.nc. Missing stations are skipped.
+Data (in ./data): the 21 station CSVs from download_stations.py and c3s_greenland_sec.nc
+from download_satellite.py. Missing stations are skipped.
 
 Setup:  pip install scikit-fda "multimethod<2" pandas matplotlib scipy scikit-learn \
         xarray netCDF4 pyproj
@@ -129,7 +128,7 @@ def grid_eval(fd, t):
 
 
 def gcv_search(fd, make_smoother, lams):
-    """GCV(lambda) = n * SSE / (n - tr H)^2, averaged over curves (same as the tutorial)."""
+    """GCV(lambda) = n * SSE / (n - tr H)^2, averaged over curves (standard formula)."""
     Y = fd.data_matrix[..., 0]
     n = Y.shape[1]
     scores = []

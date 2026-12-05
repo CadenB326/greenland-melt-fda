@@ -1,5 +1,5 @@
 """
-DSCI 450 - Stage 3: machine learning on top of the functional data pipeline.
+Machine learning on top of the functional data pipeline.
 
 Question: do nonlinear machine-learning models, fed with FDA features, predict summer melt
 better than the linear models of fda_final.py, and does the FDA step (smoothing + FPCA) help
@@ -184,7 +184,7 @@ def main():
     raw = np.c_[rawT, rawA]
     build = make_features(P, raw)
     temp_fd = skfda.FDataGrid(grid_eval(P["XT"], t), grid_points=t)
-    note(f"Stage 3 machine learning (scikit-fda {skfda.__version__}); data from {a.data}")
+    note(f"Machine learning on FDA features (scikit-fda {skfda.__version__}); data from {a.data}")
     note(f"   {len(df)} station-summers, {df.station.nunique()} stations, {df.site.nunique()} "
          f"sites; every score is leave-one-SITE-out")
 

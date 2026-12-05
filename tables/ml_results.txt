@@ -1,4 +1,4 @@
-Stage 3 machine learning (scikit-fda 0.10.1); data from data/
+Machine learning on FDA features (scikit-fda 0.10.1); data from data/
    278 station-summers, 21 stations, 9 sites; every score is leave-one-SITE-out
 
 M1  Model comparison (leave-one-site-out)
