@@ -6,6 +6,11 @@
 
 Code and results behind the poster [`poster.pdf`](poster.pdf).
 
+<p align="center">
+  <img src="figs_poster/Q1_station_map.png" alt="Map of Greenland showing satellite elevation change since 1992, with the 9 weather-station sites used in the study" width="420">
+</p>
+<p align="center"><em>Satellite elevation change since 1992 (red = surface lowered) and the 9 station sites, coloured by region.</em></p>
+
 ## Question
 
 Melting of the Greenland ice sheet adds to sea-level rise. Melt models often summarise a
